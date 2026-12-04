@@ -1,0 +1,15 @@
+CREATE TABLE ALUMNO (
+    IdAlumno INT IDENTITY(1,1) NOT NULL,
+    Nombre VARCHAR(50) NOT NULL,
+    APaterno VARCHAR(50) NOT NULL,
+    AMaterno VARCHAR(50) NULL,
+    IdCarrera TINYINT NOT NULL,
+    FecRegistro SMALLDATETIME NOT NULL CONSTRAINT DF_FecRegistro_ALU DEFAULT GETDATE(),
+    CONSTRAINT PK_IdAlumno_ALU PRIMARY KEY (IdAlumno),
+    CONSTRAINT FK_IdCarrera_ALU FOREIGN KEY (IdCarrera) REFERENCES CARRERA(IdCarrera)
+);,
+GO
+
+INSERT INTO ALUMNO (Nombre, APaterno, AMaterno, IdCarrera) VALUES 
+('Luis', 'Hernandez', 'Arriaga', 1),
+GO
